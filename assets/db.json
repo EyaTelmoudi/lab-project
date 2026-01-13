@@ -1,0 +1,92 @@
+{
+  "members": [
+    {
+      "id": "3",
+      "cin": "789",
+      "name": "Montaha",
+      "type": "Etudiant",
+      "createdDate": "12/12/2024"
+    },
+    {
+      "id": "d04a",
+      "cin": "test",
+      "name": "test",
+      "type": "test",
+      "createdDate": "2025-10-02"
+    },
+    {
+      "id": "f920",
+      "cin": "test",
+      "name": "test",
+      "type": "test",
+      "createdDate": "2025-10-02"
+    },
+    {
+      "cin": "456",
+      "name": "Wiemmmmm",
+      "type": "Enseigante",
+      "createdDate": "2025-10-09",
+      "id": "313a"
+    },
+    {
+      "id": "aca4",
+      "cin": "456",
+      "name": "Wiemmmmm",
+      "type": "Enseigante",
+      "createdDate": "2025-10-09"
+    }
+  ],
+  "publictions": [
+    {
+      "id": "1",
+      "type": "Cours",
+      "title": "Angular",
+      "lien": "https://angular.io/",
+      "date": "2024-10-10",
+      "sourcepdf": "angular.pdf"
+    },
+    {
+      "id": "2",
+      "type": "Cours",
+      "title": "React",
+      "lien": "https://reactjs.org/",
+      "date": "2024-11-11",
+      "sourcepdf": "react.pdf"
+    }
+  ],
+  "Outils": [
+    {
+      "id": "1",
+      "date": "2024-10-10",
+      "sourcepdf": "angular.pdf"
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "titre": "Conférence Angular",
+      "date": "2024-12-01",
+      "lieu": "Salle A"
+    },
+    {
+      "id": "2",
+      "titre": "Atelier React",
+      "date": "2024-12-15",
+      "lieu": "Salle B"
+    },
+    {
+      "id": "ad9e",
+      "titre": "pyfac"
+    },
+    {
+      "id": "db13",
+      "titre": "trst"
+    },
+    {
+      "id": "95db",
+      "titre": "pyfac",
+      "date": "8/11/2025",
+      "lieu": "marsim"
+    }
+  ]
+}
