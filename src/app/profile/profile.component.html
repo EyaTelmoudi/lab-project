@@ -1,0 +1,42 @@
+<div class="profile-container">
+  <h2>Mon Profil</h2>
+
+  <!-- Preview photo -->
+  <div class="photo-preview">
+    <img *ngIf="selectedFilePreview" 
+         [src]="selectedFilePreview" 
+         alt="Photo de profil" class="avatar-large">
+  </div>
+
+  <!-- Input pour choisir la photo -->
+  <input type="file" (change)="onFileSelected($event)" accept="image/*">
+
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill">
+      <mat-label>CIN</mat-label>
+      <input matInput formControlName="cin">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="nom">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Prénom</mat-label>
+      <input matInput formControlName="prenom">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Mot de passe</mat-label>
+      <input matInput type="password" formControlName="password">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Enregistrer</button>
+  </form>
+</div>

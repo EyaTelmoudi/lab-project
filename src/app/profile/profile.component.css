@@ -1,0 +1,12 @@
+.avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.photo-preview {
+  text-align: center;
+  margin-bottom: 15px;
+}

@@ -1,0 +1,68 @@
+<div class="container">
+  <h2>Mes Publications</h2>
+
+  <button mat-raised-button color="primary" *ngIf="!editingPublication" (click)="startAdd()">Ajouter une publication</button>
+
+  <!-- Formulaire ajout / édition -->
+  <div *ngIf="editingPublication" class="publication-form">
+    <mat-form-field style="width:100%">
+      <mat-label>Titre</mat-label>
+      <input matInput [(ngModel)]="editingPublication.titre">
+    </mat-form-field>
+
+    <mat-form-field style="width:100%">
+      <mat-label>Type</mat-label>
+      <input matInput [(ngModel)]="editingPublication.type">
+    </mat-form-field>
+
+    <mat-form-field style="width:100%">
+      <mat-label>Date</mat-label>
+      <input matInput type="date" [(ngModel)]="editingPublication.datePublication">
+    </mat-form-field>
+
+    <mat-form-field style="width:100%">
+      <mat-label>Lien</mat-label>
+      <input matInput [(ngModel)]="editingPublication.lien">
+    </mat-form-field>
+
+    <button mat-button color="primary" (click)="savePublication()">Enregistrer</button>
+    <button mat-button color="warn" (click)="cancelEdit()">Annuler</button>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="margin-top:20px">
+
+    <!-- Titre -->
+    <ng-container matColumnDef="titre">
+      <th mat-header-cell *matHeaderCellDef> Titre </th>
+      <td mat-cell *matCellDef="let pub"> {{pub.titre}} </td>
+    </ng-container>
+
+    <!-- Type -->
+    <ng-container matColumnDef="type">
+      <th mat-header-cell *matHeaderCellDef> Type </th>
+      <td mat-cell *matCellDef="let pub"> {{pub.type}} </td>
+    </ng-container>
+
+   
+
+    <!-- Lien -->
+    <ng-container matColumnDef="lien">
+      <th mat-header-cell *matHeaderCellDef> Lien </th>
+      <td mat-cell *matCellDef="let pub">
+        <a *ngIf="pub.lien" [href]="pub.lien" target="_blank">{{ pub.lien }}</a>
+      </td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let pub">
+        <button mat-button color="accent" (click)="startEdit(pub)">Modifier</button>
+        <button mat-button color="warn" (click)="deletePublication(pub)">Supprimer</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

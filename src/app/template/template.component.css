@@ -1,0 +1,41 @@
+/* Bouton utilisateur collé à droite et compact */
+.user-menu-btn {
+  min-width: auto;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  margin-left: auto; /* pousse le bouton à l'extrême droite */
+}
+
+/* Avatar ou icône dans le bouton */
+.user-menu-btn .avatar,
+.user-menu-btn .avatar-icon {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 6px;
+}
+
+/* Nom du membre */
+.user-menu-btn .username {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Flèche */
+.user-menu-btn .arrow-icon {
+  font-size: 20px;
+  margin-left: 2px;
+}
+
+/* Réduire et aligner correctement les icônes dans le menu utilisateur */
+.user-menu .menu-icon {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin-right: 8px !important;
+  vertical-align: middle !important;
+  line-height: 20px !important;
+}

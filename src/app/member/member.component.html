@@ -1,0 +1,72 @@
+<div style="margin-bottom: 16px;">
+  <h2>Liste des Membres</h2>
+  <button mat-raised-button color="primary" routerLink="/create">Créer un nouveau membre</button>
+</div>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+  <!-- ID -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let m"> {{ m.id }} </td>
+  </ng-container>
+
+  <!-- CIN -->
+  <ng-container matColumnDef="cin">
+    <th mat-header-cell *matHeaderCellDef> CIN </th>
+    <td mat-cell *matCellDef="let m"> {{ m.cin }} </td>
+  </ng-container>
+
+  <!-- Nom -->
+  <ng-container matColumnDef="nom">
+    <th mat-header-cell *matHeaderCellDef> Nom </th>
+    <td mat-cell *matCellDef="let m"> {{ m.nom }} </td>
+  </ng-container>
+
+  <!-- Prénom -->
+  <ng-container matColumnDef="prenom">
+    <th mat-header-cell *matHeaderCellDef> Prénom </th>
+    <td mat-cell *matCellDef="let m"> {{ m.prenom }} </td>
+  </ng-container>
+
+  <!-- Date d'inscription -->
+  <ng-container matColumnDef="dateInscription">
+    <th mat-header-cell *matHeaderCellDef> Inscrit le </th>
+    <td mat-cell *matCellDef="let m"> {{ m.dateInscription | date }} </td>
+  </ng-container>
+
+  <!-- Photo -->
+  <ng-container matColumnDef="photo">
+    <th mat-header-cell *matHeaderCellDef> Photo </th>
+    <td mat-cell *matCellDef="let m">
+      <img *ngIf="m.photo" [src]="m.photo" alt="Photo" width="50" height="50">
+      <span *ngIf="!m.photo">-</span>
+    </td>
+  </ng-container>
+
+  <!-- CV -->
+  <ng-container matColumnDef="cv">
+    <th mat-header-cell *matHeaderCellDef> CV </th>
+    <td mat-cell *matCellDef="let m">
+      <a *ngIf="m.cv" [href]="m.cv" target="_blank">Télécharger</a>
+      <span *ngIf="!m.cv">-</span>
+    </td>
+  </ng-container>
+
+  <!-- Actions -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let m">
+      <button mat-raised-button color="accent" (click)="editMember(m.id)">
+        Modifier
+      </button>
+      <button mat-raised-button color="warn" (click)="deleteMember(m.id)">
+        Supprimer
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Header et rows -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

@@ -1,0 +1,35 @@
+<div class="dashboard-container">
+
+  <h2>Tableau de bord du laboratoire</h2>
+
+  <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+  <div class="stats-grid" *ngIf="!loading">
+
+    <mat-card class="stat-card">
+      <mat-icon>supervised_user_circle</mat-icon>
+      <h1>{{ stats.members }}</h1>
+      <p>Membres</p>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon>description</mat-icon>
+      <h1>{{ stats.publications }}</h1>
+      <p>Publications</p>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon>settings</mat-icon>
+      <h1>{{ stats.outils }}</h1>
+      <p>Outils</p>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-icon>event_note</mat-icon>
+      <h1>{{ stats.events }}</h1>
+      <p>Événements</p>
+    </mat-card>
+
+  </div>
+
+</div>

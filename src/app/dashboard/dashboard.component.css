@@ -1,0 +1,25 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.stat-card mat-icon {
+  font-size: 36px;          /* taille de l’icône */
+  width: 36px;             /* largeur réelle */
+  height: 36px;            /* hauteur réelle */
+  line-height: 36px;       /* centrage vertical */
+  margin-bottom: 10px;
+  color: #3f51b5;
+}

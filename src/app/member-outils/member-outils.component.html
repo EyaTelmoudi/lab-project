@@ -1,0 +1,47 @@
+<div class="container">
+  <h2>Mes Outils</h2>
+
+  <button mat-raised-button color="primary" *ngIf="!editingOutil" (click)="startAdd()">Ajouter un outil</button>
+
+  <!-- Formulaire ajout / édition -->
+  <div *ngIf="editingOutil" style="margin-top: 20px;">
+    <mat-form-field style="width:100%">
+      <mat-label>Nom de l'outil</mat-label>
+      <input matInput [(ngModel)]="editingOutil.source">
+    </mat-form-field>
+
+    <mat-form-field style="width:100%">
+      <mat-label>Date</mat-label>
+      <input matInput type="date" [(ngModel)]="editingOutil.date">
+    </mat-form-field>
+
+    <button mat-button color="primary" (click)="saveOutil()">Enregistrer</button>
+    <button mat-button color="warn" (click)="cancelEdit()">Annuler</button>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="margin-top:20px">
+
+    <!-- Nom / Source -->
+    <ng-container matColumnDef="source">
+      <th mat-header-cell *matHeaderCellDef> Nom </th>
+      <td mat-cell *matCellDef="let o"> {{o.source}} </td>
+    </ng-container>
+
+    <!-- Date -->
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef> Date </th>
+      <td mat-cell *matCellDef="let o"> {{o.date | date:'yyyy-MM-dd'}} </td>
+    </ng-container>
+
+    <!-- Actions (uniquement modification) -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let o">
+        <button mat-button color="accent" (click)="startEdit(o)">Modifier</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

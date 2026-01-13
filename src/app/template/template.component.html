@@ -1,0 +1,82 @@
+<mat-sidenav-container class="sidenav-container">
+
+  <!-- Side nav -->
+  <mat-sidenav #drawer fixedInViewport="true" mode="over" opened="false" style="width: 230px;">
+    <mat-toolbar color="primary" fxLayout fxLayoutAlign="start center" fxLayoutGap="8px">
+      <mat-icon>school</mat-icon>
+      <span>Laboratoire</span>
+    </mat-toolbar>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/member">
+        <mat-icon>supervised_user_circle</mat-icon>
+        <span>Members</span>
+      </a>
+      <a mat-list-item routerLink="/outils">
+        <mat-icon>settings</mat-icon>
+        <span>Tools</span>
+      </a>
+      <a mat-list-item routerLink="/publications">
+        <mat-icon>description</mat-icon>
+        <span>Publications</span>
+      </a>
+      <a mat-list-item routerLink="/events">
+        <mat-icon>event_note</mat-icon>
+        <span>Events</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Side nav content -->
+  <mat-sidenav-content>
+
+    <mat-toolbar color="primary" fxLayout="row" fxLayoutAlign="space-between center">
+      <!-- Menu toggle à gauche -->
+      <div fxLayout fxLayoutAlign="start center">
+        <button mat-icon-button (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="toolbar-title">Lab</span>
+      </div>
+
+      <!-- User menu collé à droite -->
+      <div fxFlex fxLayout fxLayoutAlign="end center">
+        <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-btn">
+          <img *ngIf="member?.photo; else defaultIcon"
+               [src]="member.photo"
+               alt="Avatar"
+               class="avatar">
+          <ng-template #defaultIcon>
+            <mat-icon class="avatar-icon">account_circle</mat-icon>
+          </ng-template>
+
+          <span class="username" fxHide fxShow.gt-sm>{{ member?.nom || 'Membre' }}</span>
+          <mat-icon class="arrow-icon" fxHide.xs>keyboard_arrow_down</mat-icon>
+        </button>
+      </div>
+    </mat-toolbar>
+
+    <!-- Menu utilisateur -->
+    <mat-menu #userMenu="matMenu" class="user-menu" [overlapTrigger]="false">
+      <button mat-menu-item [routerLink]="'/profile'">
+        <mat-icon class="menu-icon">account_box</mat-icon>
+        <span>Profile</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon class="menu-icon">exit_to_app</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+
+    <!-- Main content -->
+    <div class="content mt-80 mx-16">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
